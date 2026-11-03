@@ -1,0 +1,21 @@
+[package]
+name = "verdin"
+version = "0.1.0"
+edition = "2024"
+description = "WhatsApp Web in its own native Linux window"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/benjaamonti/verdin"
+
+[dependencies]
+async-channel = "2"
+# Only here to turn on PNG loading for gtk's re-exported cairo.
+cairo-rs = { version = "0.22", features = ["png"] }
+glib-unix = "0.22"
+gtk = { version = "0.11", package = "gtk4", features = ["v4_22"] }
+ksni = { version = "0.3", default-features = false, features = ["blocking", "async-io"] }
+webkit6 = { version = "0.6", features = ["v2_52"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

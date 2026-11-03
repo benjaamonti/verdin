@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 160 160" width="512" height="512" role="img" aria-label="verdin">
+  <title>verdin</title>
+  <path fill="#68C83A" d="M40,192 V120 A80,80 0 0 1 120,40 A80,80 0 0 1 200,120 A80,80 0 0 1 120,200 H48 A8,8 0 0 1 40,192 Z"/>
+  <path fill="#FFFFFF" d="M74.95,174.95 L134.95,114.95 A7,7 0 0 0 125.05,105.05 L65.05,165.05 A7,7 0 0 0 74.95,174.95 Z"/>
+</svg>

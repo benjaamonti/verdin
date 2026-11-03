@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Verdin
+GenericName=Cliente de WhatsApp
+Comment=WhatsApp Web en su propia ventana
+Exec=verdin
+Icon=io.github.benjaamonti.Verdin
+Terminal=false
+Categories=Network;InstantMessaging;Chat;
+Keywords=chat;mensajes;messages;whatsapp;
+StartupNotify=true
+StartupWMClass=io.github.benjaamonti.Verdin
