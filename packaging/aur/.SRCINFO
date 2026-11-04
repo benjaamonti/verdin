@@ -1,0 +1,25 @@
+pkgbase = verdin
+	pkgdesc = Unofficial WhatsApp Web client in its own native window
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/benjaamonti/verdin
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	makedepends = cargo
+	depends = cairo
+	depends = glib2
+	depends = glibc
+	depends = gst-plugins-base
+	depends = gst-plugins-good
+	depends = gtk4
+	depends = hicolor-icon-theme
+	depends = libgcc
+	depends = webkitgtk-6.0
+	optdepends = gst-libav: playback of H.264/AAC videos
+	optdepends = hunspell-en_us: spell checking (or any other hunspell dictionary)
+	options = !debug
+	source = verdin-0.1.0.tar.gz::https://github.com/benjaamonti/verdin/archive/v0.1.0.tar.gz
+	sha256sums = 1b4ee8a06ae32665fd75b3598b663de5777ddc74dbc110e2f5067e305edb93b7
+
+pkgname = verdin

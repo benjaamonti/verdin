@@ -1,0 +1,59 @@
+# Maintainer: benjaamonti <bmonti@alumnos.exa.unicen.edu.ar>
+
+pkgname=verdin
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Unofficial WhatsApp Web client in its own native window'
+arch=('x86_64' 'aarch64')
+url='https://github.com/benjaamonti/verdin'
+license=('GPL-3.0-or-later')
+depends=(
+  'cairo'
+  'glib2'
+  'glibc'
+  'gst-plugins-base'
+  'gst-plugins-good'
+  'gtk4'
+  'hicolor-icon-theme'
+  'libgcc'
+  'webkitgtk-6.0'
+)
+makedepends=('cargo')
+# The release profile already strips the binary, so a debug package would be empty.
+options=('!debug')
+optdepends=(
+  'gst-libav: playback of H.264/AAC videos'
+  'hunspell-en_us: spell checking (or any other hunspell dictionary)'
+)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+sha256sums=('1b4ee8a06ae32665fd75b3598b663de5777ddc74dbc110e2f5067e305edb93b7')
+
+_appid=io.github.benjaamonti.Verdin
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc --print host-tuple)"
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo test --frozen
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 target/release/verdin "$pkgdir/usr/bin/verdin"
+  install -Dm644 "data/$_appid.desktop" "$pkgdir/usr/share/applications/$_appid.desktop"
+  install -Dm644 "data/icons/$_appid.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/$_appid.svg"
+  install -Dm644 "data/icons/$_appid.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/$_appid.png"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}
