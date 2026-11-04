@@ -124,10 +124,12 @@ pub fn spawn(app: &gtk::Application, window: &gtk::ApplicationWindow) -> Option<
         async move {
             while let Ok(event) = received.recv().await {
                 match event {
-                    Event::Toggle if window.is_visible() && window.is_active() => {
-                        window.set_visible(false)
-                    }
-                    Event::Toggle | Event::Show => window.present(),
+                    // Only whether the window is open counts, not focus: a
+                    // window open on another workspace is never focused, and
+                    // one on screen may not report focus by the time the
+                    // click on the bar arrives.
+                    Event::Toggle if window.is_visible() => window.set_visible(false),
+                    Event::Toggle | Event::Show => crate::bring_to_front(window.upcast_ref()),
                     Event::Quit => app.activate_action("quit", None),
                 }
             }

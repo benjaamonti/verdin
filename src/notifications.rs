@@ -25,7 +25,7 @@ pub fn setup(app: &gtk::Application, window: &gtk::ApplicationWindow, webview: &
         #[strong]
         pending,
         move |_, id| {
-            window.present();
+            crate::bring_to_front(window.upcast_ref());
             let notification = id
                 .and_then(|id| id.get::<u64>())
                 .and_then(|id| pending.borrow_mut().remove(&id));

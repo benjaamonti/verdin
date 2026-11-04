@@ -64,7 +64,7 @@ fn setup_app(app: &gtk::Application) {
 fn activate(app: &gtk::Application) {
     // A second launch brings back the existing window, even if it's hidden in the tray.
     if let Some(window) = app.windows().first() {
-        window.present();
+        bring_to_front(window);
         return;
     }
 
@@ -101,6 +101,18 @@ fn activate(app: &gtk::Application) {
         }
     ));
 
+    window.present();
+}
+
+/// Shows `window` and gives it focus, even if it's hidden in the tray, behind
+/// other windows or on another workspace. Some compositors (Hyprland by
+/// default) ignore focus requests from a window that's already on screen but
+/// always focus a newly shown one, so a visible but unfocused window is hidden
+/// and shown again.
+pub fn bring_to_front(window: &gtk::Window) {
+    if window.is_visible() && !window.is_active() {
+        window.set_visible(false);
+    }
     window.present();
 }
 
