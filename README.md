@@ -37,10 +37,23 @@ Verdin wraps [WhatsApp Web](https://web.whatsapp.com) in a lean GTK 4 app. It do
 | 🛑 **Graceful shutdown** | On quit, logout, or `SIGTERM`, the page closes cleanly first so WhatsApp can save its state. |
 | ⌨️ **Keyboard shortcuts** | Zoom, reload, hide, and quit without reaching for the mouse. |
 | 📝 **Spell checking** | Uses your locale's languages through your installed hunspell dictionaries. |
+| 🌐 **English and Spanish** | Follows your system language, or pick one with `--lang` when installing. |
 
 ## 📦 Installation
 
-### 1. Install the dependencies
+### Flatpak (any distribution)
+
+Download `verdin.flatpak` from the [latest release](https://github.com/benjaamonti/verdin/releases/latest) and install it:
+
+```sh
+flatpak install verdin.flatpak
+```
+
+If the GNOME runtime it needs isn't installed yet, Flatpak fetches it from Flathub.
+
+### From source
+
+#### 1. Install the dependencies
 
 You need **GTK 4.22+**, **WebKitGTK 6.0 (2.52+)**, a recent stable **Rust** toolchain (1.88+), and the GStreamer plugins that play voice notes and videos.
 
@@ -54,7 +67,7 @@ Optionally, add a spell-checking dictionary such as `hunspell-en_us` or `hunspel
 
 Other distributions need the equivalent WebKitGTK 6.0 and GTK 4 development packages.
 
-### 2. Build and install
+#### 2. Build and install
 
 ```sh
 git clone https://github.com/benjaamonti/verdin && cd verdin
@@ -63,6 +76,8 @@ git clone https://github.com/benjaamonti/verdin && cd verdin
 
 This builds an optimized release binary and installs it for your user under `~/.local`. **Verdin** then shows up in your app launcher. Use `PREFIX=/usr/local ./install.sh` to install somewhere else.
 
+Verdin follows your system language. To use English or Spanish regardless, install with `./install.sh --lang en` or `./install.sh --lang es`.
+
 <details>
 <summary><b>Uninstall</b></summary>
 
@@ -70,7 +85,8 @@ This builds an optimized release binary and installs it for your user under `~/.
 rm ~/.local/bin/verdin \
    ~/.local/share/applications/io.github.benjaamonti.Verdin.desktop \
    ~/.local/share/icons/hicolor/scalable/apps/io.github.benjaamonti.Verdin.svg \
-   ~/.local/share/icons/hicolor/512x512/apps/io.github.benjaamonti.Verdin.png
+   ~/.local/share/icons/hicolor/512x512/apps/io.github.benjaamonti.Verdin.png \
+   ~/.local/share/metainfo/io.github.benjaamonti.Verdin.metainfo.xml
 # Also log out and delete the saved session:
 rm -r ~/.local/share/verdin ~/.cache/verdin
 ```
@@ -87,7 +103,7 @@ rm -r ~/.local/share/verdin ~/.cache/verdin
 | <kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>Ctrl</kbd> + <kbd>−</kbd> | Zoom in / out |
 | <kbd>Ctrl</kbd> + <kbd>0</kbd> | Reset zoom |
 
-**Tray:** left-click shows or hides the window; the menu has *Abrir Verdin* and *Salir*.
+**Tray:** left-click shows or hides the window; the menu has *Open Verdin* and *Quit*.
 
 ## 🔧 Under the hood
 
@@ -121,6 +137,7 @@ A few things that took some digging:
 |---|---|
 | `VERDIN_DEBUG=1` | Logs navigation decisions, new-window requests, downloads, permission requests and the page's console to the terminal. |
 | `VERDIN_USER_AGENT="…"` | Overrides the user agent, in case WhatsApp ever stops accepting the default one. |
+| `LANGUAGE=en` / `LANGUAGE=es` | Picks Verdin's language instead of following the system. It also tells WhatsApp Web which language you prefer. |
 
 ```sh
 VERDIN_DEBUG=1 verdin
@@ -151,10 +168,15 @@ src/
 ├── main.rs            app, window, shortcuts, graceful quit
 ├── web.rs             the WebView: session, user agent, permissions, links, downloads
 ├── notifications.rs   message and download notifications
-└── tray.rs            tray icon with the unread dot
+├── tray.rs            tray icon with the unread dot
+└── i18n.rs            Verdin's own strings in English and Spanish
 data/
 ├── io.github.benjaamonti.Verdin.desktop
+├── io.github.benjaamonti.Verdin.metainfo.xml   app store metadata (AppStream)
 └── icons/             the logo (SVG source + 512 px PNG used by the tray)
+packaging/
+├── aur/               PKGBUILD for the Arch User Repository
+└── flatpak/           Flatpak manifest and the offline list of Cargo crates
 install.sh
 ```
 
@@ -164,7 +186,13 @@ After editing the logo, re-render the PNG:
 rsvg-convert -w 512 -h 512 data/icons/io.github.benjaamonti.Verdin.svg -o data/icons/io.github.benjaamonti.Verdin.png
 ```
 
-The interface strings (tray menu, notifications) are currently in Spanish.
+After changing dependencies, regenerate the list of crates the Flatpak build downloads. Use [`flatpak-cargo-generator.py`](https://github.com/flatpak/flatpak-builder-tools/tree/master/cargo) from flatpak-builder-tools (on Arch it needs `python-aiohttp`, `python-tomlkit` and `python-yaml`):
+
+```sh
+python3 flatpak-cargo-generator.py Cargo.lock -o packaging/flatpak/cargo-sources.json
+```
+
+To add a language, extend the strings in `src/i18n.rs`.
 
 ## 🤝 Contributing
 

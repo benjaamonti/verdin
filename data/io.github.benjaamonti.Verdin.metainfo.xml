@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 benjaamonti -->
+<component type="desktop-application">
+  <id>io.github.benjaamonti.Verdin</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Verdin</name>
+  <summary>Unofficial WhatsApp Web client</summary>
+  <developer id="io.github.benjaamonti">
+    <name>benjaamonti</name>
+  </developer>
+
+  <description>
+    <p>
+      Verdin opens WhatsApp Web in its own lightweight window and fits it into
+      your desktop, using the system's WebKitGTK engine instead of a bundled browser.
+    </p>
+    <ul>
+      <li>Native notifications that open the chat they belong to</li>
+      <li>Tray icon with a dot for unread chats; closing the window keeps it running</li>
+      <li>Downloads saved to your Downloads folder and opened with your default apps</li>
+      <li>Links open in your default browser</li>
+      <li>Keyboard shortcuts for zoom, reload, hiding and quitting</li>
+    </ul>
+    <p>
+      Voice and video calls are not available. Verdin is not affiliated with,
+      endorsed by, or connected to WhatsApp or Meta.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">io.github.benjaamonti.Verdin.desktop</launchable>
+  <provides>
+    <binary>verdin</binary>
+  </provides>
+
+  <url type="homepage">https://github.com/benjaamonti/verdin</url>
+  <url type="bugtracker">https://github.com/benjaamonti/verdin/issues</url>
+  <url type="vcs-browser">https://github.com/benjaamonti/verdin</url>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#d4f0c2</color>
+    <color type="primary" scheme_preference="dark">#2f5f1c</color>
+  </branding>
+
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <recommends>
+    <display_length compare="ge">768</display_length>
+  </recommends>
+
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+    <content_attribute id="social-audio">intense</content_attribute>
+    <content_attribute id="social-contacts">intense</content_attribute>
+  </content_rating>
+
+  <releases>
+    <release version="0.1.0" date="2026-11-04">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

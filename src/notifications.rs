@@ -11,6 +11,8 @@ use gtk::{gio, glib};
 use webkit6::prelude::*;
 use webkit6::{Notification, WebView};
 
+use crate::i18n;
+
 /// Forwards the page's web notifications to the desktop as GNotifications.
 /// Clicking one raises the window and opens the chat it came from.
 pub fn setup(app: &gtk::Application, window: &gtk::ApplicationWindow, webview: &WebView) {
@@ -78,7 +80,7 @@ pub fn setup(app: &gtk::Application, window: &gtk::ApplicationWindow, webview: &
 /// Announces a finished download; clicking the notification opens the file.
 pub fn download_finished(app: &gtk::Application, path: &Path) {
     let name = path.file_name().unwrap_or_default().to_string_lossy();
-    let notification = gio::Notification::new("Descarga completa");
+    let notification = gio::Notification::new(i18n::download_complete());
     notification.set_body(Some(&name));
     notification.set_icon(&app_icon());
     notification.set_default_action_and_target_value(

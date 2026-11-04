@@ -7,6 +7,7 @@ macro_rules! debug {
     };
 }
 
+mod i18n;
 mod notifications;
 mod tray;
 mod web;

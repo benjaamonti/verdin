@@ -8,6 +8,8 @@ use gtk::{cairo, glib};
 use ksni::blocking::TrayMethods;
 use ksni::menu::StandardItem;
 
+use crate::i18n;
+
 const ICON_PNG: &[u8] = include_bytes!("../data/icons/io.github.benjaamonti.Verdin.png");
 const ICON_SIZE: i32 = 64;
 
@@ -47,8 +49,7 @@ impl ksni::Tray for Tray {
     fn tool_tip(&self) -> ksni::ToolTip {
         let description = match self.unread {
             0 => String::new(),
-            1 => "1 chat sin leer".into(),
-            n => format!("{n} chats sin leer"),
+            n => i18n::unread_chats(n),
         };
         ksni::ToolTip {
             title: crate::APP_NAME.into(),
@@ -64,14 +65,14 @@ impl ksni::Tray for Tray {
     fn menu(&self) -> Vec<ksni::MenuItem<Self>> {
         vec![
             StandardItem {
-                label: format!("Abrir {}", crate::APP_NAME),
+                label: format!("{} {}", i18n::open(), crate::APP_NAME),
                 activate: Box::new(|tray: &mut Self| tray.send(Event::Show)),
                 ..Default::default()
             }
             .into(),
             ksni::MenuItem::Separator,
             StandardItem {
-                label: "Salir".into(),
+                label: i18n::quit().into(),
                 icon_name: "application-exit".into(),
                 activate: Box::new(|tray: &mut Self| tray.send(Event::Quit)),
                 ..Default::default()
@@ -110,7 +111,10 @@ pub fn spawn(app: &gtk::Application, window: &gtk::ApplicationWindow) -> Option<
         unread: 0,
         events,
     };
-    let handle = tray.spawn().ok()?;
+    // A Flatpak sandbox can't own the "org.kde.StatusNotifierItem-PID-ID" bus
+    // name the spec asks for; tray hosts still find the item without it.
+    let in_flatpak = std::path::Path::new("/.flatpak-info").exists();
+    let handle = tray.disable_dbus_name(in_flatpak).spawn().ok()?;
 
     glib::spawn_future_local(clone!(
         #[weak]

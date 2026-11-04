@@ -1,0 +1,49 @@
+id: io.github.benjaamonti.Verdin
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: verdin
+
+finish-args:
+  # WhatsApp Web
+  - --share=network
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  # Hardware-accelerated rendering in WebKitGTK
+  - --device=dri
+  # Playing and recording voice notes
+  - --socket=pulseaudio
+  # Downloads are saved straight to the Downloads folder
+  - --filesystem=xdg-download
+  # Tray icon (StatusNotifierItem)
+  - --talk-name=org.kde.StatusNotifierWatcher
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  env:
+    # cargo-sources.json puts the vendored crates and their config here.
+    CARGO_HOME: /run/build/verdin/cargo
+
+modules:
+  - name: verdin
+    buildsystem: simple
+    build-commands:
+      - cargo --offline build --release --locked
+      - install -Dm755 target/release/verdin -t /app/bin/
+      - install -Dm644 data/io.github.benjaamonti.Verdin.desktop -t /app/share/applications/
+      - install -Dm644 data/io.github.benjaamonti.Verdin.metainfo.xml -t /app/share/metainfo/
+      - install -Dm644 data/icons/io.github.benjaamonti.Verdin.svg -t /app/share/icons/hicolor/scalable/apps/
+      - install -Dm644 data/icons/io.github.benjaamonti.Verdin.png -t /app/share/icons/hicolor/512x512/apps/
+    sources:
+      # The local checkout; a Flathub submission points at a git tag instead.
+      - type: dir
+        path: ../..
+        skip:
+          - .git
+          - target
+          - packaging/aur/src
+          - packaging/aur/pkg
+      - cargo-sources.json
