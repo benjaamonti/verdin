@@ -26,7 +26,7 @@ optdepends=(
   'hunspell-en_us: spell checking (or any other hunspell dictionary)'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
-sha256sums=('1b4ee8a06ae32665fd75b3598b663de5777ddc74dbc110e2f5067e305edb93b7')
+sha256sums=('5276df847c21fd5c936752879c82ae2071f8a631ff86adc56a34a518bc73d729')
 
 _appid=io.github.benjaamonti.Verdin
 
