@@ -31,9 +31,10 @@ Verdin wraps [WhatsApp Web](https://web.whatsapp.com) in a lean GTK 4 app. It do
 | 🔔 **Native notifications** | Messages show up in your notification daemon (dunst, mako, GNOME, KDE…). Click one to jump straight to that chat. They disappear on their own once you read the chat on your phone. |
 | 🔴 **Tray icon with unread dot** | A small red dot appears when you have unread chats, and the tooltip shows how many. Left-click to show or hide the window. Works with any StatusNotifierItem host (waybar, KDE, …). |
 | 🫥 **Close to tray** | Closing the window keeps Verdin running in the background, so messages keep arriving. Without a tray host, closing quits as usual. |
-| 📥 **Downloads that just work** | Photos and documents go to your Downloads folder without overwriting existing files (`foto (1).jpg`). A notification opens the file in your default app. |
+| 📥 **Downloads that just work** | Photos and documents go to your Downloads folder without overwriting existing files (`foto (1).jpg`). A notification opens the file in your default app, and another tells you when a download fails. |
 | 🔗 **Links open in your browser** | Links that leave WhatsApp open in your default browser. Files that WhatsApp wants to show in a new tab, like PDF previews, get saved instead. |
-| 💾 **Remembers your login** | The session is stored on disk, so you scan the QR code once. |
+| 🩹 **Recovers by itself** | If the page crashes, Verdin reloads it. If WhatsApp can't load at startup (no network yet), it retries every 10 seconds. |
+| 💾 **Remembers your login** | The session and its cookies are stored on disk, so you scan the QR code once. |
 | 🛑 **Graceful shutdown** | On quit, logout, or `SIGTERM`, the page closes cleanly first so WhatsApp can save its state. |
 | ⌨️ **Keyboard shortcuts** | Zoom, reload, hide, and quit without reaching for the mouse. |
 | 📝 **Spell checking** | Uses your locale's languages through your installed hunspell dictionaries. |
@@ -129,7 +130,10 @@ A few things that took some digging:
 - **It turns off one of WebKit's own quirks.** WebKitGTK ships a site-specific quirk that silently makes `web.whatsapp.com` think you're on a Mac. That overrides any custom user agent, and it's why WhatsApp kept offering to *"Download WhatsApp for Mac"*. Verdin disables site quirks.
 - **Notifications are pre-granted.** WhatsApp sees `Notification.permission === "granted"` from the first load. Each web notification is forwarded as a native `GNotification`, so clicking it runs WhatsApp's own handler and opens the right chat.
 - **The unread count comes from the page title.** WhatsApp sets the title to `(3) WhatsApp`; Verdin parses it to drive the tray dot and the window title.
-- **Downloads are `blob:` links.** WhatsApp saves files by clicking an `<a download href="blob:…">`. Those are left to WebKit to download, while `http(s)` links that leave WhatsApp are sent to your browser.
+- **Download names are reserved up front.** Verdin creates the empty file in `~/Downloads` before WebKit starts writing. Two downloads with the same name can't pick the same one, which would make WebKit fail the second and delete the first.
+- **Cookies are saved to disk.** WebKitGTK keeps cookies only in memory unless the app gives it a file, so without one every restart began with none. Verdin keeps them in `~/.local/share/verdin/cookies.sqlite`.
+- **A dead page is reloaded.** WebKit runs the page in a separate process. If that process is killed (out of memory, say) the view would stay blank while the window is hidden in the tray, so Verdin reloads it.
+- **Downloads are `blob:` links.** WhatsApp saves files by clicking an `<a download href="blob:…">`. Those are left to WebKit to download, while `http(s)` and `mailto:` links that you click are sent to your browser. Pages WhatsApp loads on its own from its other hosts, like `flows.whatsapp.net`, stay inside the app.
 
 ## 🐛 Debugging
 

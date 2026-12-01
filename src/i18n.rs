@@ -20,6 +20,10 @@ pub fn download_complete() -> &'static str {
     pick("Download complete", "Descarga completa")
 }
 
+pub fn download_failed() -> &'static str {
+    pick("Download failed", "Falló la descarga")
+}
+
 pub fn unread_chats(count: u32) -> String {
     match (is_spanish(), count) {
         (false, 1) => "1 unread chat".into(),

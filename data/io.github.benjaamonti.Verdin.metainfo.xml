@@ -58,6 +58,16 @@
   </content_rating>
 
   <releases>
+    <release version="0.2.0" date="2026-12-01">
+      <description>
+        <ul>
+          <li>Stays logged in to WhatsApp after restarts and reboots: cookies are now saved to disk</li>
+          <li>Reloads WhatsApp on its own if the page crashes or can't load at startup</li>
+          <li>Tells you when a download fails, and downloads with the same name no longer clash</li>
+          <li>Clicking the tray icon reliably shows or hides the window</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-11-04">
       <description>
         <p>First release.</p>

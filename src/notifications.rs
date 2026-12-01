@@ -71,7 +71,15 @@ pub fn setup(app: &gtk::Application, window: &gtk::ApplicationWindow, webview: &
                     app.withdraw_notification(&notification.id().to_string());
                 }
             ));
-            pending.borrow_mut().insert(id, notification.clone());
+            // Notifications dismissed in the daemon never report back, so keep
+            // only the latest ones.
+            let mut pending = pending.borrow_mut();
+            if pending.len() >= 100
+                && let Some(&oldest) = pending.keys().min()
+            {
+                pending.remove(&oldest);
+            }
+            pending.insert(id, notification.clone());
             true
         }
     ));
@@ -87,6 +95,15 @@ pub fn download_finished(app: &gtk::Application, path: &Path) {
         "app.open-file",
         Some(&path.to_string_lossy().to_variant()),
     );
+    app.send_notification(None, &notification);
+}
+
+/// Announces a download that did not finish.
+pub fn download_failed(app: &gtk::Application, path: &Path) {
+    let name = path.file_name().unwrap_or_default().to_string_lossy();
+    let notification = gio::Notification::new(i18n::download_failed());
+    notification.set_body(Some(&name));
+    notification.set_icon(&app_icon());
     app.send_notification(None, &notification);
 }
 

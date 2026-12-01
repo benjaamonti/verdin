@@ -17,8 +17,9 @@ case "${1:-}" in
     *) echo "Unknown option: $1" >&2; exit 1 ;;
 esac
 case "${lang:-system}" in
-    system) exec_line="$PREFIX/bin/verdin" ;;
-    en | es) exec_line="env LANGUAGE=$lang $PREFIX/bin/verdin" ;;
+    # Quoted, as the Desktop Entry spec needs for paths with spaces.
+    system) exec_line="\"$PREFIX/bin/verdin\"" ;;
+    en | es) exec_line="env LANGUAGE=$lang \"$PREFIX/bin/verdin\"" ;;
     *) echo "Unknown language: $lang (use en, es or system)" >&2; exit 1 ;;
 esac
 

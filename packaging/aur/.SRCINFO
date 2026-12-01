@@ -1,6 +1,6 @@
 pkgbase = verdin
 	pkgdesc = Unofficial WhatsApp Web client in its own native window
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/benjaamonti/verdin
 	arch = x86_64
@@ -19,7 +19,7 @@ pkgbase = verdin
 	optdepends = gst-libav: playback of H.264/AAC videos
 	optdepends = hunspell-en_us: spell checking (or any other hunspell dictionary)
 	options = !debug
-	source = verdin-0.1.0.tar.gz::https://github.com/benjaamonti/verdin/archive/v0.1.0.tar.gz
-	sha256sums = 5276df847c21fd5c936752879c82ae2071f8a631ff86adc56a34a518bc73d729
+	source = verdin-0.2.0.tar.gz::https://github.com/benjaamonti/verdin/archive/v0.2.0.tar.gz
+	sha256sums = SKIP
 
 pkgname = verdin
