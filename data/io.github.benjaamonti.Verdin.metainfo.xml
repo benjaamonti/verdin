@@ -58,6 +58,11 @@
   </content_rating>
 
   <releases>
+    <release version="0.2.1" date="2026-12-04">
+      <description>
+        <p>Voice notes play with sound again. They could start silent after WhatsApp turned one of its sounds down to zero.</p>
+      </description>
+    </release>
     <release version="0.2.0" date="2026-12-01">
       <description>
         <ul>

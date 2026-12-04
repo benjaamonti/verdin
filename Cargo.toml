@@ -1,6 +1,6 @@
 [package]
 name = "verdin"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 description = "WhatsApp Web in its own native Linux window"
 license = "GPL-3.0-or-later"

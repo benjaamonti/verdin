@@ -132,6 +132,7 @@ A few things that took some digging:
 - **The unread count comes from the page title.** WhatsApp sets the title to `(3) WhatsApp`; Verdin parses it to drive the tray dot and the window title.
 - **Download names are reserved up front.** Verdin creates the empty file in `~/Downloads` before WebKit starts writing. Two downloads with the same name can't pick the same one, which would make WebKit fail the second and delete the first.
 - **Cookies are saved to disk.** WebKitGTK keeps cookies only in memory unless the app gives it a file, so without one every restart began with none. Verdin keeps them in `~/.local/share/verdin/cookies.sqlite`.
+- **Voice notes keep their volume.** WebKit turns a page's volume into the system volume of that audio stream. When WhatsApp turned one sound down to 0, PipeWire remembered the 0 for Verdin and started every later voice note silent. Verdin asks PipeWire not to remember its streams' volumes (`PULSE_PROP=state.restore-props=false`).
 - **A dead page is reloaded.** WebKit runs the page in a separate process. If that process is killed (out of memory, say) the view would stay blank while the window is hidden in the tray, so Verdin reloads it.
 - **Downloads are `blob:` links.** WhatsApp saves files by clicking an `<a download href="blob:…">`. Those are left to WebKit to download, while `http(s)` and `mailto:` links that you click are sent to your browser. Pages WhatsApp loads on its own from its other hosts, like `flows.whatsapp.net`, stay inside the app.
 

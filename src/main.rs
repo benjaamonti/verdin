@@ -23,6 +23,13 @@ const APP_NAME: &str = "Verdin";
 const ZOOM_STEP: f64 = 0.1;
 
 fn main() -> glib::ExitCode {
+    // WebKit turns a page's volume into the stream's system volume. When
+    // WhatsApp sets one sound to 0, PipeWire would save that for Verdin and
+    // start every later voice note silent, so it shouldn't remember ours.
+    // (WebKit's own audio mixer avoids this but crashes in 2.54.)
+    // SAFETY: no other threads exist yet.
+    unsafe { std::env::set_var("PULSE_PROP", "state.restore-props=false") };
+
     let app = gtk::Application::builder().application_id(APP_ID).build();
     app.connect_startup(setup_app);
     app.connect_activate(activate);
