@@ -20,6 +20,6 @@ pkgbase = verdin
 	optdepends = hunspell-en_us: spell checking (or any other hunspell dictionary)
 	options = !debug
 	source = verdin-0.2.1.tar.gz::https://github.com/benjaamonti/verdin/archive/v0.2.1.tar.gz
-	sha256sums = SKIP
+	sha256sums = 2e1b24778d2a8806b193638d052cd4b7669612d01e74c9f0329de166a0a1e153
 
 pkgname = verdin
